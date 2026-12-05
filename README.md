@@ -2,14 +2,16 @@
 
 Independent, unofficial browser extension for inspecting your own ExpertVoice affiliation classifications and account-wide brand entitlements.
 
-## Beta v0.2.0
+## Development beta v0.3.0
 
-Clone or download this repository. In Chrome or Edge, open the extensions page, enable Developer mode, and choose **Load unpacked**. Select the `extension/` directory. Sign in at https://www.expertvoice.com/ and open the extension from the toolbar.
+Clone or download this branch. In Chrome or Edge, enable Developer mode on the extensions page, choose **Load unpacked**, and select the `extension/` directory. Sign in at https://www.expertvoice.com/ and open the extension from the toolbar.
 
-Features: affiliation classifications, searchable brand access, JSON and CSV exports, and local report comparisons.
+The main view shows active affiliations, class IDs, combined account brand counts and an expandable searchable brand directory. Advanced diagnostics optionally includes expired and other-status teams, JSON and CSV exports, and a copyable summary. By default reports limit affiliation details to The Mountaineers and omit brand-level records. Uncheck the organization filter to include other organizations. Enable detailed brand entitlements explicitly to export those records in JSON or CSV.
 
 ## Privacy and limitations
 
-The extension uses the current authenticated session and undocumented ExpertVoice lookup APIs. It does not submit membership changes or transmit reports to the developer. Reports may reveal private access patterns even when affiliation details are omitted. Share only with consent and in accordance with ExpertVoice terms. Never commit real reports, HAR files or credentials. Brand totals combine all affiliations; latest application classes are not proof of current authorization, and discounts are not measured. API changes can break the extension.
+Uses the current authenticated session and undocumented ExpertVoice lookup APIs. No membership changes, external report transmission, tracking, or persistent extension storage. Exported data may reveal private access patterns; review before sharing and comply with ExpertVoice terms. Never commit real reports, HAR files or credentials. Latest application classes are not proof of current authorization. Brand counts combine affiliations and do not measure discounts. API changes can break the extension.
 
-See [installation and usage notes](extension/README.txt). Not affiliated with or endorsed by ExpertVoice or The Mountaineers. Chrome Web Store publication is pending review of applicable terms, security, and testing.
+Not affiliated with or endorsed by ExpertVoice or The Mountaineers. Chrome Web Store publication remains pending terms review, security review and live testing.
+
+Run synthetic report tests with `node --test tests/report.test.js`.
