@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ExpertVoice Affiliation Inspector",
+  "version": "0.2.0",
+  "description": "Inspect your own ExpertVoice affiliation classifications and brand access locally.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
