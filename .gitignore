@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# ExpertVoice private captures and generated reports
+*.har
+ev-report*.json
+ev-brands*.csv
+*.zip
+.DS_Store
