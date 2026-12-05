@@ -15,6 +15,12 @@ jobs:
       - run: node --check extension/collect.js && node --check extension/popup.js
       - run: node --test tests/report.test.js
       - run: python3 -m json.tool extension/manifest.json > /dev/null
+      - name: Generate raster icons
+        run: |
+          mkdir -p extension/icons
+          for size in 16 32 48 128; do
+            python3 scripts/render_icon.py "$size" "extension/icons/icon${size}.png"
+          done
       - run: cd extension && zip -r ../ev-affiliation-inspector.zip . -x README.txt
       - uses: actions/upload-artifact@v4
         with:
