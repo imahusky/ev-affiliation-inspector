@@ -15,3 +15,17 @@ Uses the current authenticated session and undocumented ExpertVoice lookup APIs.
 Not affiliated with or endorsed by ExpertVoice or The Mountaineers. Chrome Web Store publication remains pending terms review, security review and live testing.
 
 Run synthetic report tests with `node --test tests/report.test.js`.
+
+## Safari development
+
+Complete Xcode’s first-launch setup and install an iOS Simulator runtime in Xcode Settings. From the repository root, stage the extension and generate a project for macOS and iOS:
+
+```sh
+safari_build=$(mktemp -d)
+python3 scripts/stage_safari.py "$safari_build/extension"
+xcrun safari-web-extension-packager "$safari_build/extension" \
+  --project-location "$safari_build" --app-name "EV Affiliation Inspector" \
+  --bundle-identifier io.github.imahusky.ev-affiliation-inspector --copy-resources
+```
+
+In Xcode, run the iOS app scheme on an iPhone simulator. Enable EV Affiliation Inspector in Safari, open `https://www.expertvoice.com/`, and sign in with your own account. Check that the popup loads affiliations and brand counts, then test refresh, filtering, copy, and both export formats under Advanced diagnostics.
